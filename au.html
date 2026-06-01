@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecretTalk - MY LOVE SOBRI</title>
+    <style>
+        /* Desain & Reset Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0c1d;
+            color: #eceef4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background-image: radial-gradient(circle at 10% 20%, rgba(90, 85, 174, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(219, 114, 161, 0.15) 0%, transparent 40%);
+        }
+
+        /* Container Utama */
+        .confess-container {
+            background: rgba(22, 21, 44, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            background-color: #1e1b3a;
+            border: 1px solid #332d5e;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+        }
+
+        /* Textarea khusus pesan */
+        textarea.form-input {
+            padding-left: 1rem;
+            resize: none;
+            min-height: 120px;
+        }
+
+        /* Grid Template Header Pesan */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-option {
+            background-color: #1e1b3a;
+            border: 1px solid #332d5e;
+            border-radius: 12px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .theme-option:hover {
+            border-color: #a78bfa;
+            background-color: rgba(167, 139, 250, 0.05);
+        }
+
+        .theme-option.active {
+            border-color: #a78bfa;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(244, 114, 182, 0.2));
+            box-shadow: 0 0 10px rgba(167, 139, 250, 0.1);
+        }
+
+        .theme-emoji {
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .theme-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Tombol Kirim */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #a78bfa, #f472b6);
+            color: #0d0c1d;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(244, 114, 182, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .footer-note a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        /* Custom Modal Notifikasi */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 12, 29, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-content {
+            background-color: #161426;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff8906;
+            margin-bottom: 1rem;
+        }
+
+        .modal-desc {
+            color: #a7a9be;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            background-color: #332d5e;
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .modal-btn:hover {
+            background-color: #a78bfa;
+            color: #0d0c1d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confess-container">
+        <!-- Header -->
+        <div class="header">
+            <span class="header-icon">💌</span>
+            <h1>Secret Talk</h1>
+            <p>Kirim unek-unek secara rahasia ke WhatsApp dia.</p>
+        </div>
+
+        <!-- Form Input -->
+        <form id="confessForm" onsubmit="kirimPesan(event)">
+            
+            <!-- Nomor WA Penerima -->
+            <div class="form-group">
+                <label class="form-label" for="phone">Nomor WhatsApp Penerima</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📞</span>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        class="form-input" 
+                        placeholder="Contoh: 08123456789" 
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Pilih Gaya Pesan (Template Header) -->
+            <div class="form-group">
+                <label class="form-label">Gaya Pesan / Mood</label>
+                <div class="theme-grid">
+                    <div class="theme-option active" data-header="🌸 *SECRET CONFESS - ROMANTIC* 🌸" data-emoji="💖">
+                        <span class="theme-emoji">💖</span>
+                        <span class="theme-name">Romantic</span>
+                    </div>
+                    <div class="theme-option" data-header="🧸 *SECRET MESSAGE - CUTE* 🧸" data-emoji="🍭">
+                        <span class="theme-emoji">🍭</span>
+                        <span class="theme-name">Cute / UwU</span>
+                    </div>
+                    <div class="theme-option" data-header="🕵️‍♂️ *ANONYMOUS DETECTIVE - MYSTERY* 🕵️‍♂️" data-emoji="🔮">
+                        <span class="theme-emoji">🔮</span>
+                        <span class="theme-name">Mystery</span>
+                    </div>
+                    <div class="theme-option" data-header="💬 *JUST TO LET YOU KNOW - FRIENDLY* 💬" data-emoji="⭐">
+                        <span class="theme-emoji">⭐</span>
+                        <span class="theme-name">Friendly</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isi Pesan Rahasia -->
+            <div class="form-group">
+                <label class="form-label" for="message">Pesan Confess Kamu</label>
+                <textarea 
+                    id="message" 
+                    class="form-input" 
+                    placeholder="Tulis Semua Perasaanmu Ke Dia!" 
+                    required
+                ></textarea>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" class="submit-btn">
+                <span>Kirim Pesan Anonim</span> 🚀
+            </button>
+        </form>
+
+        <div class="footer-note">
+            100% Anonim & Aman. Kami tidak menyimpan data pesan kamu.<br>
+            Made with 💜 for secret lovers.
+        </div>
+    </div>
+
+    <!-- Modal Notifikasi Kustom (Ganti alert browser) -->
+    <div class="modal" id="customModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">Perhatian</div>
+            <div class="modal-desc" id="modalDesc">Pesan kamu siap dikirim!</div>
+            <button class="modal-btn" onclick="tutupModal()">Oke, Lanjutkan</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logika & Pemrosesan Format WA -->
+    <script>
+        // Set up sistem pemilihan tema pesan
+        const themeOptions = document.querySelectorAll('.theme-option');
+        let selectedHeader = "🌸 *SECRET CONFESS - ROMANTIC* 🌸";
+        let selectedEmoji = "💖";
+
+        themeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Hilangkan status aktif dari semua pilihan
+                themeOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Aktifkan pilihan yang di-klik
+                option.classList.add('active');
+                
+                // Ambil data header & emoji
+                selectedHeader = option.getAttribute('data-header');
+                selectedEmoji = option.getAttribute('data-emoji');
+            });
+        });
+
+        // Fungsi menampilkan Modal Kustom
+        function tampilkanModal(title, desc, callback) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            const modal = document.getElementById('customModal');
+            modal.style.display = 'flex';
+            
+            // Simpan callback agar dijalankan saat tombol modal diklik
+            modal.onclickCallback = callback;
+        }
+
+        function tutupModal() {
+            const modal = document.getElementById('customModal');
+            modal.style.display = 'none';
+            if (modal.onclickCallback) {
+                modal.onclickCallback();
+            }
+        }
+
+        // Fungsi Utama Pengiriman Pesan
+        function kirimPesan(event) {
+            event.preventDefault();
+
+            let phoneInput = document.getElementById('phone').value.trim();
+            const messageInput = document.getElementById('message').value.trim();
+
+            if (!phoneInput || !messageInput) {
+                tampilkanModal("Gagal", "Harap isi semua kolom dengan benar!", null);
+                return;
+            }
+
+            // --- Normalisasi Nomor WhatsApp ---
+            // Hilangkan semua karakter non-angka (seperti spasi, tanda strip, plus)
+            let formattedPhone = phoneInput.replace(/[^0-9]/g, '');
+
+            // Jika nomor dimulai dengan '08', ubah menjadi kode negara '628'
+            if (formattedPhone.startsWith('08')) {
+                formattedPhone = '628' + formattedPhone.slice(2);
+            } 
+            // Jika nomor dimulai dengan '8' saja (langsung tanpa nol)
+            else if (formattedPhone.startsWith('8')) {
+                formattedPhone = '62' + formattedPhone;
+            }
+
+            // Validasi panjang standar nomor Indonesia agar tidak salah kirim
+            if (formattedPhone.length < 10 || formattedPhone.length > 15) {
+                tampilkanModal(
+                    "Nomor Salah", 
+                    "Format nomor WhatsApp sepertinya kurang tepat. Pastikan masukkan nomor yang valid (contoh: 08123456789).", 
+                    null
+                );
+                return;
+            }
+
+            // --- Format Pesan WhatsApp agar Menarik & Misterius ---
+            const pembatas = "\n───────────────────\n";
+            const teksTemplate = 
+                `${selectedHeader}\n` +
+                `Hai! Seseorang telah mengirimkan pesan rahasia untukmu.${pembatas}\n` +
+                `*" ${messageInput} "*\n\n` +
+                `${pembatas}` +
+                `*Pesan ini dikirim secara anonim melalui SecretTalk.* ${selectedEmoji}\n` +
+                `Kamu tidak akan pernah tahu siapa pengirimnya... 😉`;
+
+            // Encode pesan teks agar aman masuk ke URL WhatsApp
+            const encodedText = encodeURIComponent(teksTemplate);
+            const waUrl = `https://api.whatsapp.com/send?phone=${formattedPhone}&text=${encodedText}`;
+
+            // Munculkan konfirmasi sebelum melempar pengguna ke aplikasi WhatsApp
+            tampilkanModal(
+                "Pesan Siap!", 
+                "Kamu akan dialihkan ke WhatsApp untuk mengirim pesan secara anonim. Pastikan tidak membocorkan identitasmu di chat nanti!", 
+                function() {
+                    // Buka WhatsApp API di tab baru
+                    window.open(waUrl, '_blank');
+                }
+            );
+        }
+    </script>
+</body>
+</html>
